@@ -44,3 +44,31 @@ with open(output_file_path, 'w') as output_file:
 print("Descriptions written to the output file.")
 
 ```
+
+
+
+```
+import os
+import re
+
+directory_path = 'your_directory_path'  # Replace with the path to your directory
+
+# Function to remove "_x000D_" from a text and save it back to the file
+def remove_x000D(filepath):
+    with open(filepath, 'r') as file:
+        content = file.read()
+
+    modified_content = content.replace("_x000D_", "")
+
+    with open(filepath, 'w') as file:
+        file.write(modified_content)
+
+# Iterate through files in the directory
+for filename in os.listdir(directory_path):
+    if filename.endswith(".txt"):  # Process only text files
+        file_path = os.path.join(directory_path, filename)
+        remove_x000D(file_path)
+        print(f"Processed: {filename}")
+
+print("Processing completed.")
+```
